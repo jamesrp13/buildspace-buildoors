@@ -23,6 +23,7 @@ import {
   CandyMachine,
 } from "@metaplex-foundation/js"
 import { useRouter } from "next/router"
+import { CANDY_MACHINE_ADDRESS } from "../utils/constants"
 
 const Connected: FC = () => {
   const { connection } = useConnection()
@@ -40,7 +41,7 @@ const Connected: FC = () => {
     metaplex
       .candyMachines()
       .findByAddress({
-        address: new PublicKey("B8zrBBARgXHADWJCeYsQxx27W2VxEKyExiGzdgMBKJzK"),
+        address: CANDY_MACHINE_ADDRESS,
       })
       .run()
       .then((candyMachine) => {

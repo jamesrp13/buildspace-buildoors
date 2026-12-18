@@ -7,7 +7,6 @@ import {
   Text,
   Image,
   Center,
-  Button,
   HStack,
   Flex,
   Spinner,
@@ -36,28 +35,8 @@ import {
   createRedeemInstruction,
 } from "../utils/instructions"
 import { STAKE_MINT } from "../utils/constants"
-
-// unused metaplex context
-import { useMetaplexConnection } from "../components/MetaplexProvider"
-
-const ItemBox = ({
-  children,
-  bgColor,
-}: {
-  children: ReactNode
-  bgColor?: string
-}) => {
-  return (
-    <Center
-      height="120px"
-      width="120px"
-      bgColor={bgColor || "containerBg"}
-      borderRadius="10px"
-    >
-      {children}
-    </Center>
-  )
-}
+import { StakeOptionsDisplay } from "../components/StakeOptionsDisplay"
+import { ItemBox } from "../components/ItemBox"
 
 const Stake: NextPage<StakeProps> = ({ mint, imageSrc, level }) => {
   const [nftData, setNftData] = useState<any>()
@@ -331,7 +310,7 @@ const Stake: NextPage<StakeProps> = ({ mint, imageSrc, level }) => {
   }, [isStaking, stakeState])
 
   return (
-    <MainLayout centered={false} topAlign={true}>
+    <MainLayout>
       <VStack
         spacing={7}
         justify="flex-start"
@@ -372,50 +351,11 @@ const Stake: NextPage<StakeProps> = ({ mint, imageSrc, level }) => {
             </Text>
           </VStack>
           <VStack alignItems="flex-start" spacing={10}>
-            <VStack
-              bgColor="containerBg"
-              borderRadius="20px"
-              padding="20px 40px"
-              spacing={5}
-            >
-              <Text
-                bgColor="containerBgSecondary"
-                padding="4px 8px"
-                borderRadius="20px"
-                color="bodyText"
-                as="b"
-                fontSize="sm"
-              >
-                {isStaking ? `${stakeTime}` : "READY TO STAKE"}
-              </Text>
-              <VStack spacing={-1}>
-                <Text color="white" as="b" fontSize="4xl">
-                  {isStaking ? `${stakeRewards} $BLD` : "0 $BLD"}
-                </Text>
-              </VStack>
-              {isStaking ? (
-                <Button
-                  onClick={handleRedeem}
-                  bgColor="buttonGreen"
-                  width="200px"
-                >
-                  <Text as="b">Redeem $BLD</Text>
-                </Button>
-              ) : (
-                <Text color="bodyText" as="b">
-                  Earn $BLD by Staking
-                </Text>
-              )}
-              <Button
-                onClick={isStaking ? handleUnstake : handleStake}
-                bgColor="buttonGreen"
-                width="200px"
-              >
-                <Text as="b">
-                  {isStaking ? "Unstake buildoor" : "Stake buildoor"}
-                </Text>
-              </Button>
-            </VStack>
+            <StakeOptionsDisplay
+              isStaking={isStaking}
+              stakeTime={stakeTime}
+              stakeRewards={stakeRewards}
+            />
             <HStack spacing={10}>
               <VStack alignItems="flex-start">
                 <Text color="white" as="b" fontSize="2xl">

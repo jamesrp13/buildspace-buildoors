@@ -7,9 +7,7 @@ import { useWallet } from "@solana/wallet-adapter-react"
 
 const MainLayout: FC<{
   children: ReactNode
-  centered?: boolean
-  topAlign?: boolean
-}> = ({ children, centered, topAlign }) => {
+}> = ({ children }) => {
   const { connected } = useWallet()
 
   return (
@@ -29,9 +27,9 @@ const MainLayout: FC<{
         <Stack w="full" h="calc(100vh)" justify="center">
           <NavBar />
 
-          {!topAlign && <Spacer />}
+          <Spacer />
 
-          {centered ? <Center>{children}</Center> : children}
+          <Center>{children}</Center>
 
           <Spacer />
 

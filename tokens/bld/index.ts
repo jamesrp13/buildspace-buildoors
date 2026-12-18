@@ -120,7 +120,19 @@ async function createBldToken(
 }
 
 async function main() {
-  const connection = new web3.Connection(web3.clusterApiUrl("devnet"))
+  let endpoint: string
+  switch (process.env.SOLANA_ENV) {
+    case "mainnet":
+      endpoint = web3.clusterApiUrl("mainnet-beta")
+      break
+    case "local":
+      endpoint = "http://localhost:8899"
+      break
+    case "devnet":
+    default:
+      endpoint = web3.clusterApiUrl("devnet")
+  }
+  const connection = new web3.Connection(endpoint)
   const payer = await initializeKeypair(connection)
 
   await createBldToken(connection, payer)
