@@ -66,11 +66,13 @@ const Connected: FC = () => {
 
       try {
         setIsMinting(true)
+
         const nft = await metaplex.candyMachines().mint({ candyMachine }).run()
 
         console.log(nft)
         router.push(`/newMint?mint=${nft.nft.address.toBase58()}`)
       } catch (error) {
+        console.log(error)
         alert(error)
       } finally {
         setIsMinting(false)
